@@ -22,10 +22,10 @@ export HYDRA_FULL_ERROR=1
 DROID_DATA_ROOT=${DROID_DATA_ROOT:-"/mnt/amlfs-02/shared/datasets/droid_101_success_idlefiltered6"}
 
 # Output directory for training checkpoints
-OUTPUT_DIR=${OUTPUT_DIR:-"./checkpoints/dreamzero_droid"}
+OUTPUT_DIR=${OUTPUT_DIR:-"./checkpoints/dreamzero_droid_lora"}
 
 # Number of GPUs to use
-NUM_GPUS=${NUM_GPUS:-4}
+NUM_GPUS=${NUM_GPUS:-8}
 
 # Model weight paths (download from HuggingFace if not already present)
 WAN_CKPT_DIR=${WAN_CKPT_DIR:-"./checkpoints/Wan2.1-I2V-14B-480P"}
@@ -72,7 +72,7 @@ torchrun --nproc_per_node $NUM_GPUS --standalone groot/vla/experiment/experiment
     training_args.warmup_ratio=0.05 \
     output_dir=$OUTPUT_DIR \
     per_device_train_batch_size=1 \
-    max_steps=10 \
+    max_steps=100 \
     weight_decay=1e-5 \
     save_total_limit=10 \
     upload_checkpoints=false \
